@@ -12,6 +12,8 @@ var target = document.getElementById("target");
 var again = document.getElementById("again");
 var submit = document.getElementById("submit");
 
+var count = 0;
+
 function randint (a, b) {
   return Math.round((Math.random()*(b-a))+a);
 }
@@ -25,6 +27,7 @@ function setColor (elem, r, g, b) {
   elem.style.color = `rgb(${255-r}, ${255-g}, ${255-b})`;
 }
 function colorAccuracy () {
+  count += 1;
   let r_percentage = 1 - (Math.abs(target_r - slider_r.value) / 255);
   let g_percentage = 1 - (Math.abs(target_g - slider_g.value) / 255);
   let b_percentage = 1 - (Math.abs(target_b - slider_b.value) / 255);
@@ -34,6 +37,7 @@ function colorAccuracy () {
   output += "Red: " + Math.round(r_percentage*100) + "%<br>";
   output += "Green: " + Math.round(g_percentage*100) + "%<br>";
   output += "Blue: " + Math.round(b_percentage*100) + "%<br>";
+  output += "Attempts: " + count;
   results.innerHTML = output;
 }
 
@@ -46,4 +50,5 @@ again.onclick = function () {
   setColor(target, target_r, target_g, target_b);
   setColor(guess, 255, 255, 255);
   results.innerText = "";
+  count = 0;
 };
