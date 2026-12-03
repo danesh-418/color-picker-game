@@ -33,7 +33,7 @@ function colorAccuracy () {
   let b_percentage = 1 - (Math.abs(target_b - slider_b.value) / 255);
   let total_percentage = ((r_percentage + g_percentage + b_percentage) / 3);
   let output = ""
-  output += "Total: " + Math.round(total_percentage*100) + "%<br>";
+  output += "<b>Total: " + Math.round(total_percentage*100) + "%</b><br>";
   output += "Red: " + Math.round(r_percentage*100) + "%<br>";
   output += "Green: " + Math.round(g_percentage*100) + "%<br>";
   output += "Blue: " + Math.round(b_percentage*100) + "%<br>";
