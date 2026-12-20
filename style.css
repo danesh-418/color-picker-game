@@ -3,7 +3,7 @@ body {
 }
 .color {
     padding: 1em;
-    border-color: black;
+    border: solid black 0.1em;
     width: 55%
 }
 .container {
