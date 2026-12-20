@@ -4,6 +4,7 @@ body {
 .color {
     padding: 1em;
     border-color: black;
+    width: 55%
 }
 .container {
     display: grid;
